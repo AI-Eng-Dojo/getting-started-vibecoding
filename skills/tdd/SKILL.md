@@ -88,7 +88,7 @@ module.exports = pathToFileURL(path.join(__dirname, '../index.html')).href;
 - テストの名前は、**完了定義の文言をそのまま**使う
 - アプリは `tests/app-url.js` のURLで開く。サーバーは立てない
 - **ユーザーと同じ手がかりで操作し、確かめる。** 見えている文字やボタンの名前（`getByRole`・`getByText`・`getByLabel`）を使い、関数や変数を直接呼ばない
-- 「開き直しても残っている」は `page.reload()` で確かめる
+- 「開き直しても残っている」は、ページを閉じて同じコンテキストの新しいページで開いて確かめる（`page.reload()` では、閉じると消える `sessionStorage` の実装も合格してしまう）: `const context = page.context(); await page.close(); const again = await context.newPage(); await again.goto(APP_URL);`
 
 ```js
 const { test, expect } = require('@playwright/test');

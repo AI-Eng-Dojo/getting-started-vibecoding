@@ -168,6 +168,13 @@ if (!storageAvailable) {
   document.getElementById('storage-warning').hidden = false;
 }
 
+// 別のタブで保存されたら読み直す（古い内容で上書きしないように）
+window.addEventListener('storage', function (e) {
+  if (e.key !== STORAGE_KEY && e.key !== null) return;
+  habits = loadHabits();
+  render();
+});
+
 // 別のタブから戻ったら、日付の列を今日に合わせる
 document.addEventListener('visibilitychange', function () {
   if (!document.hidden) render();
