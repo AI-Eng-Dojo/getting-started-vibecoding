@@ -176,4 +176,4 @@ python3 .github/scripts/check-site-links.py
 
 ## ライセンス
 
-[MITライセンス](LICENSE)です。
+[MITライセンス](https://github.com/AI-Eng-Dojo/getting-started-vibecoding/blob/main/LICENSE)です。
