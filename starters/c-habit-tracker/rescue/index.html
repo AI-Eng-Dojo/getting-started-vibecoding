@@ -25,7 +25,7 @@
   </form>
 
   <p id="storage-warning" hidden>
-    このブラウザではデータの保存が無効になっているため、閉じると記録が消えます。
+    ブラウザに保存できませんでした。このまま閉じると、保存できていない記録は消えます。
   </p>
 
   <table>
@@ -49,7 +49,6 @@ const storageAvailable = (function () {
 })();
 
 function loadHabits() {
-  if (!storageAvailable) return [];
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
   } catch (e) {
@@ -58,12 +57,14 @@ function loadHabits() {
 }
 
 function saveHabits(habits) {
-  if (!storageAvailable) return;
+  let saved = false;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(habits));
+    saved = true;
   } catch (e) {
-    // 容量超過などで保存できなくても、操作は続けられるようにする
+    // 容量超過などで保存できなくても操作は続けられるようにし、画面で知らせる
   }
+  document.getElementById('storage-warning').hidden = saved;
 }
 
 function dateKey(d) {
@@ -112,7 +113,7 @@ function render() {
         const cb = document.createElement('input');
         cb.type = 'checkbox';
         cb.checked = done;
-        cb.onchange = function () { toggle(index, key); };
+        cb.onchange = function () { toggle(index); };
         td.appendChild(cb);
       } else {
         td.textContent = done ? '✓' : '';
@@ -133,7 +134,8 @@ function render() {
   });
 }
 
-function toggle(index, key) {
+function toggle(index) {
+  const key = dateKey(new Date()); // 開いたまま日付が変わっても、今日の分に記録する
   const records = habits[index].records;
   const at = records.indexOf(key);
   if (at === -1) {
@@ -165,6 +167,18 @@ document.getElementById('add-form').onsubmit = function (e) {
 if (!storageAvailable) {
   document.getElementById('storage-warning').hidden = false;
 }
+
+// 別のタブで保存されたら読み直す（古い内容で上書きしないように）
+window.addEventListener('storage', function (e) {
+  if (e.key !== STORAGE_KEY && e.key !== null) return;
+  habits = loadHabits();
+  render();
+});
+
+// 別のタブから戻ったら、日付の列を今日に合わせる
+document.addEventListener('visibilitychange', function () {
+  if (!document.hidden) render();
+});
 
 render();
 </script>

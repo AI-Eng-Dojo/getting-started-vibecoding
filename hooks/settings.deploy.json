@@ -10,7 +10,8 @@
             "command": "node",
             "args": [
               "${CLAUDE_PROJECT_DIR}/.claude/hooks/pre-deploy-check.mjs"
-            ]
+            ],
+            "onFailure": "block"
           },
           {
             "type": "command",
@@ -18,7 +19,8 @@
             "command": "node",
             "args": [
               "${CLAUDE_PROJECT_DIR}/.claude/hooks/pre-deploy-check.mjs"
-            ]
+            ],
+            "onFailure": "block"
           }
         ]
       }

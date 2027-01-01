@@ -27,6 +27,7 @@ const BREAK_SECONDS = 5 * 60;
 
 let isWork = true;
 let remaining = WORK_SECONDS;
+let endAt = 0; // いまの区間が終わる時刻。別タブで遅れても、時計から残り時間を出し直せる
 let timerId = null;
 let completed = 0;
 
@@ -58,22 +59,26 @@ function beep() {
 }
 
 function tick() {
-  remaining -= 1;
+  remaining = Math.ceil((endAt - Date.now()) / 1000);
   if (remaining <= 0) {
     beep();
     if (isWork) completed += 1;
     isWork = !isWork;
     remaining = isWork ? WORK_SECONDS : BREAK_SECONDS;
+    endAt = Date.now() + remaining * 1000;
   }
   render();
 }
 
 document.getElementById('start').onclick = function () {
   if (timerId !== null) return;
+  endAt = Date.now() + remaining * 1000;
   timerId = setInterval(tick, 1000);
 };
 
 document.getElementById('pause').onclick = function () {
+  if (timerId === null) return;
+  tick();
   clearInterval(timerId);
   timerId = null;
 };
@@ -86,6 +91,11 @@ document.getElementById('reset').onclick = function () {
   completed = 0;
   render();
 };
+
+// 別のタブから戻ったら、すぐに表示を合わせる
+document.addEventListener('visibilitychange', function () {
+  if (!document.hidden && timerId !== null) tick();
+});
 
 render();
 </script>
