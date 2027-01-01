@@ -14,7 +14,7 @@ tsumete    人が /tsumete と呼び、質問から実装資料の作成まで�
 
 | エージェントスキル | 役割 |
 |---|---|
-| [tsumete](tsumete/SKILL.md) | READMEを読み、一問ずつ問い詰める。用語や決定を `ddd` に記録させ、最後にREADMEとTASKSを書き出す |
+| [tsumete](tsumete/SKILL.md) | READMEを読み、一問ずつ問い詰める。用語や決定を `ddd` に記録させ、途中で区切るときは確認済みと未決をREADMEに残す。最後にREADMEとTASKSを書き出す |
 | [ddd](ddd/SKILL.md) | 確定した用語をCONTEXTに、変更しにくい決定をADRに残す |
 
 `tsumete` には `disable-model-invocation: true` を付け、開始を人間が決めます。

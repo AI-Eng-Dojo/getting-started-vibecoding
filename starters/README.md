@@ -16,7 +16,7 @@
 
 ## 宿題を詰めきれなかった人向け（後半7）
 
-[c-habit-tracker/homework/](c-habit-tracker/homework/) に、題材「習慣トラッカー」を `tsumete` で詰め切って実装だけが残っている状態の `myapp` を丸ごと置いてあります。`CLAUDE.md`（約束）、`README.md`（仕様）、`TASKS.md`（やること）、`CONTEXT.md`（用語集）、`docs/adr/`（決定記録）の5つです。後半7で仕様に曖昧な言葉が残っていた人や着手できなかった人が、自分の書いたものを `myidea/` に退避したうえでこの5つを `myapp` に写し、8へ進むためのものです。手順は [後半テキストの7](../docs/02-part2.md#詰めきれていない人向け) にあります。
+[c-habit-tracker/homework/](c-habit-tracker/homework/) に、題材「習慣トラッカー」を `tsumete` で詰め切って実装だけが残っている状態の `myapp` を丸ごと置いてあります。`CLAUDE.md`（約束）、`README.md`（仕様）、`TASKS.md`（やること）、`CONTEXT.md`（用語集）、`docs/adr/`（決定記録）の5つです。後半7で仕様に曖昧な言葉が残っていた人や着手できなかった人が、展開済みの見本を確認し、自分の書いたものを `myidea/` の今回の退避先に移してから、この5つを `myapp` に写して8へ進むためのものです。手順は [後半テキストの7](../docs/02-part2.md#詰めきれていない人向け) にあります。
 
 ## 救済版（完成状態）
 

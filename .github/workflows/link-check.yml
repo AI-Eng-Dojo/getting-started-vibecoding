@@ -55,6 +55,9 @@ jobs:
       - name: 配布フックの動作を一時リポジトリで確認する
         run: node --test hooks/hooks.test.mjs
 
+      - name: 宿題見本の展開と再試行を確認する
+        run: node --test .github/scripts/install-homework.test.mjs
+
       - name: 教材が案内している外部URLが生きているか
         continue-on-error: true   # 外部サービス都合の一時的な失敗で赤くしない
         run: |
