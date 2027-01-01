@@ -108,7 +108,7 @@
 
 | 教材のエージェントスキル | 参考にしたもの | 役割 |
 |---|---|---|
-| `tsumete` | `grill-me` | 一度に一問ずつ質問し、最後にREADMEとTASKSを書き出す |
+| `tsumete` | `grill-me` | 一度に一問ずつ質問し、中断時はREADMEに途中メモを残し、最後にREADMEとTASKSを書き出す |
 | `ddd` | `domain-modeling` | 確定した用語と決定を残す |
 | `tdd` | `tdd` | 任意課題。完了定義を自動テストにしてから実装する |
 | `prototype` | `prototype` | 任意課題。捨てる前提の試作で設計の問いに答える |

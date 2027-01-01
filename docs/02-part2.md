@@ -76,51 +76,44 @@ starters/c-habit-tracker/homework/   ← 教材リポジトリの中
 └── docs/adr/      決定記録（2本）
 ```
 
-自分で書いたものは消さずに、先に `myidea/` フォルダへ退避します。今日は使わなくても、持ち帰って再開できます。写し方は3通りあり、どれでも結果は同じです。
+どの方法でも、見本はまず `myapp` の外に展開します。5点が揃ってから、`myapp` にある同名のファイルやフォルダを退避し、空いた場所に見本を写します。
+初回の退避先は `myidea/` です。すでに `myidea/` があり、`myapp` 直下にも退避するものがある場合は、`myidea/backup-2/` のように空いている番号で新しい退避先を作ります。
+途中で止まったら、直下と今回の退避先を確認してからやり直してください。退避したものを取り出すときは、別の空のフォルダにコピーすると、いまの作業も残せます。
 
 **Claude Codeに頼む（本線）**
 
 ```text
-いまこのフォルダにある CLAUDE.md・README.md・TASKS.md・CONTEXT.md・docs/ を、
-消さずに myidea/ フォルダへ移動してください（無いものは飛ばしてください）。
-myidea/ フォルダがすでにあるときは退避済みなので、この移動は飛ばし、
-myidea/ の中は一切上書きしないでください。
+教材のZIPを myapp の外にある新しい一時フォルダへダウンロードし、そこに展開してください。
+https://github.com/AI-Eng-Dojo/getting-started-vibecoding/archive/refs/heads/main.zip
+展開に成功し、starters/c-habit-tracker/homework/ の中に
+CLAUDE.md・README.md・TASKS.md・CONTEXT.md・docs/adr/ が揃っていることを確認してください。
 
-そのあと、次のコマンドで教材の見本をこのフォルダの直下に展開してください。
-Windows では curl.exe で main.zip を保存してから tar -xf で展開する形に読み替えてください。
-
-curl -fsSL https://github.com/AI-Eng-Dojo/getting-started-vibecoding/archive/refs/heads/main.tar.gz | tar -xz --strip-components=4 getting-started-vibecoding-main/starters/c-habit-tracker/homework
-
-展開できたら、CLAUDE.md・README.md・TASKS.md・CONTEXT.md・docs/adr/ が
-このフォルダの直下に揃っていることを確認して、一覧を見せてください。
+揃っていたら、いま開いている myapp の直下から、次のコマンドを実行してください。
+node "⟨展開先⟩/starters/c-habit-tracker/install-homework.mjs" "⟨展開先⟩/starters/c-habit-tracker/homework"
+⟨展開先⟩ はZIPを展開してできた教材フォルダの絶対パスに置き換えてください。
+取得や展開が失敗したら、myapp に手を加えずに止まってください。コマンドが途中で止まったら、
+直下と表示された退避先の一覧を見せてください。上書きや削除で解決しないでください。
+成功したら、myapp 直下にある見本の5点と、今回作った退避先があればその場所を教えてください。
 ```
 
 **手で写す**
 
 1. ブラウザで [教材リポジトリ](https://github.com/AI-Eng-Dojo/getting-started-vibecoding) を開き、緑の「Code」ボタンから「Download ZIP」を選ぶ
-2. 解凍してできたフォルダの中の `starters/c-habit-tracker/homework/` を開く
-3. `myapp` にある `CLAUDE.md`・`README.md`・`TASKS.md`・`CONTEXT.md`・`docs/` を、`myapp/myidea/` の中へ移す（無いものは飛ばす。`myidea/` がすでにあるなら退避済みなので、この手順ごと飛ばす）
-4. `homework/` の中身5つを、`myapp` の直下へコピーする
+2. `myapp` の外にZIPを展開し、`starters/c-habit-tracker/homework/` に `CLAUDE.md`・`README.md`・`TASKS.md`・`CONTEXT.md` と、決定記録2本が入った `docs/adr/` があることを確認する。展開に失敗したり、見本が足りなかったりした場合はここで止める
+3. `myapp` 直下に `CLAUDE.md`・`README.md`・`TASKS.md`・`CONTEXT.md`・`docs/` のいずれかがあれば、すべて今回の退避先へ移す。`myidea/` がなければ作り、すでにあればその中に `backup-2/` から順に空いている番号で新しいフォルダを作って使う。`myidea` が通常のフォルダでなければ止める
+4. 退避が済んだら、`homework/` の中身5つを `myapp` の直下へコピーする。上書きや結合を求められたらキャンセルし、直下と退避先の両方を確認する
 
 **ターミナルで直接やる〔エンジニア向け〕**
 
-VS Codeのターミナルで、`myapp` の直下にいることを確認してから実行します。
-
-macOS / Linux:
+「手で写す」の1〜2でZIPを展開してから、VS Codeのターミナルで `myapp` の直下にいることを確認します。`⟨展開先⟩` を、ZIPを展開してできた教材フォルダの絶対パスに置き換えて実行します。macOS、Linux、Windowsのどれも同じコマンドです。
 
 ```text
-test ! -e myidea && mkdir myidea && mv CLAUDE.md README.md TASKS.md CONTEXT.md docs myidea/ 2>/dev/null; curl -fsSL https://github.com/AI-Eng-Dojo/getting-started-vibecoding/archive/refs/heads/main.tar.gz | tar -xz --strip-components=4 getting-started-vibecoding-main/starters/c-habit-tracker/homework
+node "⟨展開先⟩/starters/c-habit-tracker/install-homework.mjs" "⟨展開先⟩/starters/c-habit-tracker/homework"
 ```
 
-Windows（PowerShell）:
+配布の [コピー用コマンド](../starters/c-habit-tracker/install-homework.mjs) は、見本のファイルが揃うまで `myapp` に書き込まず、直下に残っているものを今回の退避先へ移してから見本を写します。
 
-```text
-if (-not (Test-Path myidea)) { New-Item -ItemType Directory myidea | Out-Null; Move-Item CLAUDE.md, README.md, TASKS.md, CONTEXT.md, docs myidea -ErrorAction SilentlyContinue }; curl.exe -fsSL -o main.zip https://github.com/AI-Eng-Dojo/getting-started-vibecoding/archive/refs/heads/main.zip; tar -xf main.zip --strip-components=4 getting-started-vibecoding-main/starters/c-habit-tracker/homework; Remove-Item main.zip
-```
-
-どちらも、`myidea/` がすでにあれば退避を飛ばして展開だけをやり直します。2回実行しても、退避したものは上書きされません。
-
-どの方法でも、終わったらVS Code左側のファイル一覧に5つが並び、`myidea/` の中に自分の書いたものが残っていることを確認してください。見本でも、8のMVP選定から14まで同じ手順で進められます。`CONTEXT.md` と `docs/adr/` は、実装中に用語や決定を確かめるときに参照します。仕様どおりに動くかは、完了定義と完成判定に沿って自分で操作して確かめます。
+終わったら、VS Code左側のファイル一覧に見本の5点が並び、退避したものがあれば今回の退避先に残っていることを確認してください。見本でも、8のMVP選定から14まで同じ手順で進められます。`CONTEXT.md` と `docs/adr/` は、実装中に用語や決定を確かめるときに参照します。仕様どおりに動くかは、完了定義と完成判定に沿って自分で操作して確かめます。
 
 <a id="8-ハンズオン⑤-mvpを決める15分"></a>
 
@@ -167,7 +160,14 @@ MVPに入らないものは TASKS.md の「持ち帰る分」という見出し�
 「今回やらないこと」（詰めるときに今回のスコープから外すと決めたもの）は、
 別の見出しのままにしてください。README.md にしか書かれていない場合は、
 TASKS.md にも同じ見出しで写してください。理由が書いてあれば、それも一緒に写してください。
+
+README.md の「完成判定」も読み、残す操作と持ち帰る操作を見せてください。
+一つの手順に両方の操作が含まれていたら、今日できるところと持ち帰るところに分けてください。
+私が確認してから、元の仕様と判定内容を残して、「完成判定」の中に
+「今日のMVP」と「持ち帰る判定」の小見出しを作って書き分けてください。
 ```
+
+たとえば習慣トラッカーで保存を持ち帰るなら、習慣を入力して一覧に追加できることは「今日のMVP」に残し、タブを開き直しても残ることは「持ち帰る判定」に移します。自分が作りたい体験と、今日の操作で何を確かめるかを読み合わせてから進めます。
 
 タスク1つは15分以内。後半の実装時間に入りきらないなら、MVPでない可能性があります。
 
@@ -189,6 +189,7 @@ TASKS.md にも同じ見出しで写してください。理由が書いてあ�
 - [ ] 入力・処理・表示の処理がつながっていて、動くものができるタスク一覧になっている
 - [ ] MVP構築は後半の実装時間に収まる分量である
 - [ ] それぞれに完了定義（画面のどこを見れば終わったと分かるか）が書いてある
+- [ ] `README.md` の「完成判定」で「今日のMVP」と「持ち帰る判定」を確認した
 - [ ] **「持ち帰る分」に、完了定義と「今日やらない理由」がそろって残っている**（全部MVPに入ったなら空で構いません）
 - [ ] 今回のスコープから外したものが、「今回やらないこと」に理由つきで残っている
 - [ ] **最初の1つが何かがはっきりしている**
@@ -361,7 +362,7 @@ TASKS.md の「MVP」の次のやること1件だけを実装してください�
 | 途中で別のアイデアを思いついた | 仕様の範囲内なら完了定義つきで「持ち帰る分」へ。仕様を変える話なら、理由つきで「今回やらないこと」へ残す |
 | `CONTEXT.md` と違う言葉で実装されている | 「`CONTEXT.md` の用語に合わせて」と伝える |
 | どの案でいくか決められない | 捨てる前提の小さい試作で決めてから本実装に戻る |
-| どうしてもMVP全部が動かない | 動く画面を残し、未完了の項目を理由つきで「持ち帰る分」へ移す。動く範囲で10以降へ進む |
+| どうしてもMVP全部が動かない | 動く画面を残し、未完了の項目を理由つきで「持ち帰る分」へ移す。`README.md` の完成判定も8と同じように本人が確認し、対応する操作を「持ち帰る判定」に移してから10へ進む |
 
 ### フックが止められない操作
 
@@ -418,15 +419,17 @@ TASKS.md からまだ実装していない1件を選び、完了定義を満た�
 ## 10. ハンズオン⑦ 全体を確かめてプッシュする
 
 9では一件ずつ完了定義を確かめました。
-ここでは `README.md` の完成判定に沿って、MVP全体を通して使います。
+ここでは `README.md` の「完成判定」のうち「今日のMVP」に沿って、MVP全体を通して使います。
 その後、フックを入れる前のコミットも含めてレビューし、GitHubにプッシュします。
 
 ### 完成判定に沿って通しで確認する
 
 ```text
-README.md の完成判定を読み上げてください。まだ直さないでください。
+README.md の完成判定のうち「今日のMVP」を、TASKS.md の「MVP」と照らして読み上げてください。
+範囲が揃っていなければ差を教えてください。まだ直さないでください。
 ```
 
+範囲にずれがあれば、8の手順で「今日のMVP」と「持ち帰る判定」を確認して揃えてください。
 読み上げられた項目を順に、自分でブラウザを操作して確かめます。
 思っていた動きや見た目と違う箇所はメモし、互いに影響しない修正を二つか三つまとめて指示してください。
 
@@ -519,7 +522,7 @@ GitHubの `myapp` を開き、ここまでのコミットが見えることを�
 
 ### ✅ チェックポイント7
 
-- [ ] `README.md` の完成判定を通して操作した
+- [ ] `README.md` の「今日のMVP」の完成判定を通して操作した
 - [ ] コードレビューとセキュリティレビューの指摘を読み、CriticalとHighを解消した
 - [ ] 直さなかった指摘が、理由つきで `TASKS.md` に残っている
 - [ ] ここまでのコミットがGitHubの `myapp` にプッシュされている
@@ -553,7 +556,7 @@ Cloudflare Workersは、ブラウザに配るファイルを静的アセット�
 - tests/app-url.js があれば public/index.html を開くように直し、既存のテストを全部実行してください
 ```
 
-移動したら、`public/index.html` をブラウザで開き、`README.md` の完成判定をもう一度たどります。
+移動したら、`public/index.html` をブラウザで開き、`README.md` の「今日のMVP」の完成判定をもう一度たどります。
 移動した変更は、次に作る公開用の設定と一緒に、デプロイする前にコミットします。
 
 <a id="ステップ2-公開する10分"></a>
