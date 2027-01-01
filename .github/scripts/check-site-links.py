@@ -19,9 +19,11 @@ for p,t in pages.items():
     rel=os.path.relpath(p,SITE); base=os.path.dirname(rel)
     for h in href.findall(t):
         h=html.unescape(h)
-        if h.startswith(("http://","https://","mailto:","data:","#","//")): continue
+        if h=="#" or h.startswith(("http://","https://","mailto:","data:","//")): continue
         u=urllib.parse.urlparse(h); path=urllib.parse.unquote(u.path); frag=urllib.parse.unquote(u.fragment)
-        if not path: continue
+        if not path:   # 同じページの中のアンカー
+            if frag and frag not in ids[rel]: bad.append((rel,h,"アンカー無し #"+frag))
+            continue
         if path.startswith("/"):
             if not path.startswith(BASE): bad.append((rel,h,"base外")); continue
             tgt=os.path.normpath(path[len(BASE):] or ".")

@@ -41,7 +41,7 @@ Claude Codeに言葉で実装を頼み、動いたものを自分で触って確
 
 | 項目 | 要件 |
 |---|---|
-| PC | macOS / Windows / Linux。ブラウザとエディタが動けば十分 |
+| PC | macOS 13.5以降 / Windows 11 / Linux（glibc 2.35以降）。後半11の公開に使うWranglerの[対応環境](https://developers.cloudflare.com/workers/wrangler/install-and-update/)に合わせています。Windows 10など対象外のPCでは、公開だけ講師の画面を見学します |
 | Claudeプラン | **Pro以上が必須。Max推奨**（料金は[公式の料金ページ](https://www.anthropic.com/pricing)を参照） |
 | Claude Code（CLI） | 事前に導入し、ターミナルで `claude --version` を確認。通常の操作はVS Code拡張を使う（[事前準備0.2](docs/00-prep.md#02-開発環境のセットアップ)） |
 | VS Code | Claude Code拡張の利用に必要 |
@@ -52,7 +52,7 @@ Claude Codeに言葉で実装を頼み、動いたものを自分で触って確
 | Cloudflareアカウント | 後半11で作ったものを自分のアカウントに公開するために使用（無料）。事前に作っておくと当日の時間を節約できる。当日 `wrangler` でログインするときにその場で作ることもできる |
 | Notionアカウント（任意） | 後半12でMCP連携の例として使用。Backlogを使う人・接続しない人は不要 |
 | Backlogアカウント（任意） | 後半12でNotionの代わりに選ぶ場合。**選ぶならAPIキーの発行を前日までに**（当日その場では間に合いません） |
-| Node.js | **この講座では全OS共通で必須。** 後半9のレビューフック・任意のテスト（Playwright）・後半11の `npx wrangler` による公開・後半12のBacklog連携で使用。LTS版（22以上）を用意 |
+| Node.js | **この講座では全OS共通で必須。** 後半9のレビューフック・任意のテスト（Playwright）・後半11の `npx wrangler` による公開・後半12のBacklog連携で使用。LTS版（22.19以上）を用意 |
 | 事前準備 | **前日までに** [docs/00-prep.md](docs/00-prep.md) を完了 |
 
 > 上記はカリキュラムの現時点の設計に基づく要件です。開催が近づき詳細が固まった段階で、[docs/00-prep.md](docs/00-prep.md) 側で必要要件をもう一度洗い出します。

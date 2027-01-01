@@ -50,9 +50,9 @@ function mark(root, time = reviewedTime) {
   return marker;
 }
 
-function run(root, name, { cwd = root, env = {} } = {}) {
+function run(root, name, { cwd = root, env = {}, command } = {}) {
   return spawnSync(process.execPath, [join(hooks, name)], {
-    cwd, encoding: "utf8", env: { ...process.env, CLAUDE_PROJECT_DIR: root, ...env },
+    cwd, encoding: "utf8", input: command === undefined ? "" : JSON.stringify({ tool_input: { command } }), env: { ...process.env, CLAUDE_PROJECT_DIR: root, ...env },
   });
 }
 
@@ -96,6 +96,29 @@ test("manual review invocation refreshes the start marker using the project root
   assert.ok(statSync(marker).mtimeMs > previous);
   assert.ok(Number.isFinite(Date.parse(readFileSync(marker, "utf8").trim())));
   assertAllowed(run(root, "pre-commit-code-review.mjs", { cwd: tmpdir() }));
+});
+
+test("scripts ignore unrelated commands that the best-effort if filter lets through", (t) => {
+  const root = fixture(t);
+  writeFileSync(join(root, "app.js"), "console.log('changed');\n");
+  const commit = "git commit -m \"$(cat <<'EOF'\nfix\nEOF\n)\"";
+  assertAllowed(run(root, "pre-commit-code-review.mjs", { command: "echo $(date)" }));
+  assert.equal(existsSync(join(root, ".claude", "code-reviewed")), false);
+  assertAllowed(run(root, "pre-deploy-check.mjs", { command: commit }));
+  assertDenied(run(root, "pre-commit-code-review.mjs", { command: "git add . && " + commit }), /ステージ/);
+  assert.equal(run(root, "pre-deploy-check.mjs", { command: "cd . && npx wrangler deploy" }).status, 2);
+});
+
+test("command gates stop when they cannot start, but the review marker does not", () => {
+  for (const name of ["settings.review.json", "settings.deploy.json"]) {
+    const { hooks: events } = JSON.parse(readFileSync(join(hooks, name), "utf8"));
+    for (const hook of events.PreToolUse.flatMap((entry) => entry.hooks)) {
+      assert.equal(hook.onFailure, hook.type === "command" ? "block" : undefined);
+    }
+    for (const entry of events.UserPromptExpansion ?? []) {
+      for (const hook of entry.hooks) assert.equal(hook.onFailure, undefined);
+    }
+  }
 });
 
 test("Markdown changes, including uppercase extensions and new files, do not pause code review", (t) => {

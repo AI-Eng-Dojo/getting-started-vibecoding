@@ -1,12 +1,12 @@
 # starters/ — 前半ハンズオン①の代替お題テンプレート
 
-前半ハンズオン①（[docs/01-part1.md](../docs/01-part1.md)）で、自分のアイデアがすぐに思いつかないとき・もう少し手順のある題材で試したいときに使う、お題3種の開始状態フォルダです。必須ではありません。
+前半ハンズオン①（[docs/01-part1.md](../docs/01-part1.md)）で、自分のアイデアがすぐに思いつかないとき・もう少し手順のある題材で試したいときに使う、お題3種の指示文です。必須ではありません。
 
 ## 使い方
 
 1. 3つから1つ選ぶ（迷ったらA）
-2. 選んだフォルダの中身を、`vibecoding-0908` にコピーしてClaude Codeで開く
-3. フォルダ内READMEの指示文をそのまま貼り付けて実行
+2. 選んだフォルダのREADMEを開き、中の指示文をコピーする
+3. `vibecoding-0908` を開いているClaude Codeに貼り付けて実行する（フォルダごとコピーする必要はありません）
 
 | お題 | フォルダ | こんな人に |
 |---|---|---|
@@ -44,30 +44,36 @@ Gitの知識もClaude Codeの操作も要りません。自分のお題に対応
 - お題B: `https://raw.githubusercontent.com/AI-Eng-Dojo/getting-started-vibecoding/main/starters/b-shindan-chart/rescue/index.html`
 - お題C: `https://raw.githubusercontent.com/AI-Eng-Dojo/getting-started-vibecoding/main/starters/c-habit-tracker/rescue/index.html`
 
-> 置き換えるのが不安なら、いまの `index.html` の名前を先に `index-broken.html` などに変えてから、新しく保存したファイルを `index.html` にリネームしてください。分からなければ、ここもClaude Codeに「やっておいて」と頼んで構いません。
+> 置き換える前に、いまの `index.html` の名前を `index-broken.html` などに変えておくと、あとで見比べられます。その名前のファイルがすでにあれば、`index-broken-2.html` のように別の名前にします。そのあと、新しく保存したファイルを `index.html` にリネームしてください。分からなければ、ここもClaude Codeに「やっておいて」と頼んで構いません。
 
 ### Claude Codeに頼む方法
 
 教材リポジトリを開いている必要はありません。`vibecoding-0908` を開いているClaude Codeに、そのまま次のように頼めます。⟨ ⟩は自分のお題に置き換えます。
 
 ```text
-次のURLの中身を、このフォルダの index.html に上書きしてください。
+次のURLの中身を、このフォルダの index.html と入れ替えてください。
 https://raw.githubusercontent.com/AI-Eng-Dojo/getting-started-vibecoding/main/starters/⟨a-pomodoro-timer⟩/rescue/index.html
 
-いま index.html にあるファイルは、念のため同じ場所に index-broken.html という名前で
-コピーしてから進めてください。
+先に別の名前でダウンロードし、HTMLが最後まで取得できたことを確かめてください。
+失敗したら、index.html に手を加えずに止まってください。
+取得できたら、いまの index.html を index-broken.html という名前でコピーしてから入れ替えてください。
+index-broken.html がすでにあれば上書きせず、index-broken-2.html のように空いている番号を使い、
+退避したファイルの名前を教えてください。
 ```
 
-コピーが終わったら、そのまま続きを再開してください。壊れた状態は `index-broken.html` として残っているので、あとで見比べることもできます。
+コピーが終わったら、そのまま続きを再開してください。壊れた状態は `index-broken.html`（2回目以降は番号付き）として残っているので、あとで見比べることもできます。
 
 ### 自分のPCでコマンドを直接使う場合（任意・上級者向け）
 
 ```bash
-# 念のため、いまのファイルを退避してから上書きする
-cd "⟨vibecoding-0908の絶対パス⟩"
-cp index.html index-broken.html
-curl -o index.html https://raw.githubusercontent.com/AI-Eng-Dojo/getting-started-vibecoding/main/starters/a-pomodoro-timer/rescue/index.html
+# macOS / Linux / WSL。取得に成功したときだけ、いまのファイルを日時つきの名前で退避して入れ替える
+cd "⟨vibecoding-0908の絶対パス⟩" &&
+curl --fail --location -o index-rescue.html https://raw.githubusercontent.com/AI-Eng-Dojo/getting-started-vibecoding/main/starters/a-pomodoro-timer/rescue/index.html &&
+cp index.html "index-broken-$(date +%Y%m%d-%H%M%S).html" &&
+mv index-rescue.html index.html
 ```
+
+Windowsでは、上の「Claude Codeに頼む方法」を使ってください。
 
 教材リポジトリを `git clone` している場合は、そちらの `starters/⟨お題⟩/rescue/index.html` をコピーしても同じです。`git checkout` でタグやブランチを切り替える必要はありません。
 
