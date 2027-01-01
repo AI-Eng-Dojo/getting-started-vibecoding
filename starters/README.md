@@ -73,7 +73,16 @@ cp index.html "index-broken-$(date +%Y%m%d-%H%M%S).html" &&
 mv index-rescue.html index.html
 ```
 
-Windowsでは、上の「Claude Codeに頼む方法」を使ってください。
+Windows（PowerShell）では次を使います。
+
+```powershell
+cd "⟨vibecoding-0908の絶対パス⟩"
+curl.exe --fail --location -o index-rescue.html https://raw.githubusercontent.com/AI-Eng-Dojo/getting-started-vibecoding/main/starters/a-pomodoro-timer/rescue/index.html
+if ($LASTEXITCODE -eq 0) {
+  Copy-Item index.html "index-broken-$(Get-Date -Format yyyyMMdd-HHmmss).html"
+  if ($?) { Move-Item -Force index-rescue.html index.html }
+}
+```
 
 教材リポジトリを `git clone` している場合は、そちらの `starters/⟨お題⟩/rescue/index.html` をコピーしても同じです。`git checkout` でタグやブランチを切り替える必要はありません。
 

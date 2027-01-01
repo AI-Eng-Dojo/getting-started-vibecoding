@@ -28,7 +28,7 @@
 | Node.js | `node -v` で22.19以上のバージョンが出る（→ 0.2の4） |
 | ブラウザ | ふだん使っているもので可 |
 
-> **OSの条件は、後半11で使う公開用コマンド（Wrangler）の[対応環境](https://developers.cloudflare.com/workers/wrangler/install-and-update/)です。** Windows 10や古いmacOSでも後半10までは進められる場合がありますが、公開は対象外です。その場合は前日までに主催者へ伝え、当日は講師の公開画面を見学してください。
+> **OSの条件は、後半11で使う公開用コマンド（Wrangler）の[対応環境](https://developers.cloudflare.com/workers/wrangler/install-and-update/)です。** Windows 10では、WSL 2（Windowsの中でLinuxを動かす仕組み）を前日までに用意すれば公開できます（[後半11のWindows向け手順](02-part2.md#windowsで公開する)）。用意できないWindows 10と、古いmacOSでは、後半10までは進められる場合がありますが公開は対象外です。その場合は前日までに主催者へ伝え、当日は講師の公開画面を見学してください。
 
 ### アカウント
 

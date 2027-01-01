@@ -41,7 +41,7 @@ Claude Codeに言葉で実装を頼み、動いたものを自分で触って確
 
 | 項目 | 要件 |
 |---|---|
-| PC | macOS 13.5以降 / Windows 11 / Linux（glibc 2.35以降）。後半11の公開に使うWranglerの[対応環境](https://developers.cloudflare.com/workers/wrangler/install-and-update/)に合わせています。Windows 10など対象外のPCでは、公開だけ講師の画面を見学します |
+| PC | macOS 13.5以降 / Windows 11 / Linux（glibc 2.35以降）。Windows 10はWSL 2を使えば公開できる。後半11の公開に使うWranglerの[対応環境](https://developers.cloudflare.com/workers/wrangler/install-and-update/)に合わせています。WSL 2を用意しないWindows 10など対象外のPCでは、公開だけ講師の画面を見学します |
 | Claudeプラン | **Pro以上が必須。Max推奨**（料金は[公式の料金ページ](https://www.anthropic.com/pricing)を参照） |
 | Claude Code（CLI） | 事前に導入し、ターミナルで `claude --version` を確認。通常の操作はVS Code拡張を使う（[事前準備0.2](docs/00-prep.md#02-開発環境のセットアップ)） |
 | VS Code | Claude Code拡張の利用に必要 |
@@ -173,3 +173,7 @@ python3 .github/scripts/check-site-links.py
 `instructor/` と各お題の `rescue/`（救済版）は、サイトには載せていません（リポジトリ上には残っています）。救済版は「開いてコードをコピーする」手順なので、HTMLとして動いてしまうサイト側に置くと手順が成立しないためです。配布は `raw.githubusercontent.com` のURLが担当しています。
 
 見た目は [Claude Academy](https://academy.claude.com/) と [Claude Platform Docs](https://platform.claude.com/docs/ja/get-started) の配色・組版に合わせてあります（`site-theme/anthropic.css`）。Anthropicの専用フォントは配布されていないため、Google Fontsの近縁で代替しています。ロゴ・ワードマークは使っていません。
+
+## ライセンス
+
+[MITライセンス](LICENSE)です。

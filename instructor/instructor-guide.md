@@ -123,7 +123,7 @@
 - **CLIも全員が事前に導入する。** 00-prep.md 0.2の5に従い、ターミナルで `claude --version` の表示と `claude` の起動を確認させる。拡張に同梱されるCLIとは別に、ターミナル用の導入が必要。WindowsではPowerShellを選ばせる。通常の操作は引き続きVS Code拡張で進める
 - **チェックポイント0で `gh auth status` の実行結果（スクリーンショットでよい）を提出させ、前日夜に全員分そろっているか確認する。** `gh` コマンド未認証のまま当日を迎えると、ハンズオン①冒頭の `gh repo create` で全員が止まる。未提出・未認証者は当日朝のサポートタイムで潰す
 - **`gh` コマンドがどうしても使えない人は、GitHub web UIの「New repository」から手動作成し、Claude Codeに `git clone` してもらう代替手順がある**（00-prep.md 0.4に記載）。前日夜の確認で `gh auth status` が通っていない人には、この代替手順も案内しておく。**ブラウザでのログインだけでは、非公開リポジトリのcloneやプッシュは通らない。** 前日までに、本人の非公開リポジトリをターミナルからcloneできることも確かめる
-- **OSを事前に集計する。** 後半11で使うWranglerの対象は、macOS 13.5以降、Windows 11、Linux（glibc 2.35以降）（[公式](https://developers.cloudflare.com/workers/wrangler/install-and-update/)、2027-01-01確認）。対象外の人には、後半11は講師の画面を見学することを前日までに伝える。Node.jsは22.19以上が必要
+- **OSを事前に集計する。** 後半11で使うWranglerの対象は、macOS 13.5以降、Windows 11、Linux（glibc 2.35以降）（[公式](https://developers.cloudflare.com/workers/wrangler/install-and-update/)、2027-01-01確認）。Windows 10の人はWSL 2を前日までに用意すれば公開できる（[後半11のWindows向け手順](../docs/02-part2.md#windowsで公開する)）。用意できないWindows 10と対象外のOSの人には、後半11は講師の画面を見学することを前日までに伝える。Node.jsは22.19以上が必要
 - **Windows版拡張の起動条件は[検証メモ](windows-extension-verification.md)を参照する。**
   2026-09-08のCIでは、Windows Server 2025で外部Node.jsをPATHから除外し、外部 `node.exe` を起動せずに、検証した版の拡張でログイン画面まで表示できた。
   物理Windows 10/11と認証後の動作は未検証。

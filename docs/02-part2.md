@@ -628,6 +628,36 @@ Cloudflare Workersは、ブラウザに配るファイルを静的アセット�
 `.wrangler/` はWranglerの作業用フォルダです。
 手元で使ったデータなどが置かれるため、コミット対象から外します。
 
+<a id="windowsで公開する"></a>
+
+#### Windowsで公開する
+
+**Windows 11** は、上の指示のままで進められます。
+自分でVS CodeのターミナルからPowerShellでコマンドを打つときに「このシステムではスクリプトの実行が無効」と出たら、`npx` の代わりに `npx.cmd` を使います（例: `npx.cmd wrangler login`）。
+PowerShellの実行ポリシーを変える必要はありません。
+ただし後述のデプロイ前フックは `npx.cmd` を対象にしないので、デプロイは先にコミット済みを確かめてから実行します。
+
+**Windows 10** はWranglerの対応OSに含まれないため、WSL 2のUbuntuから公開します。
+WSLはバージョン2004（ビルド19041）以降で使え、導入には管理者権限と再起動が必要です。前日までに済ませてください。
+
+1. PowerShellを「管理者として実行」で開き、`wsl --install` を実行して再起動します。Ubuntuが開いたら、ユーザー名とパスワードを決めます（[公式手順](https://learn.microsoft.com/ja-jp/windows/wsl/install)）
+2. Ubuntuの中に、Node.js 22.19以上を入れます（[公式手順](https://learn.microsoft.com/ja-jp/windows/dev-environment/javascript/nodejs-on-wsl)）。`node -v` で確かめます
+
+当日は、下で説明するコミットまでをWindows側のClaude Codeで済ませてから、Ubuntuで次を実行します。
+`⟨Windowsのユーザー名⟩` は自分のものに置き換えます。
+
+```bash
+cd "/mnt/c/Users/⟨Windowsのユーザー名⟩/github/myapp"
+npx wrangler@latest login
+npx wrangler@latest whoami
+npx wrangler@latest deploy
+```
+
+ログインでブラウザが開かないときは、表示されたURLをWindowsのブラウザに貼り付けます。
+許可したあと「このサイトにアクセスできません」となる場合は、`npx wrangler@latest login --device` を使います。
+`wrangler.jsonc` は、先にClaude Codeに作ってもらったものをそのまま使います。
+この方法ではデプロイ前フックが動きません。`deploy` の前に、Windows側のVS Codeで未コミットの変更がないことを確かめてください。
+
 #### デプロイ前にコミット済みか確かめる
 
 `wrangler deploy` は、コミット前の変更もそのまま公開します。
