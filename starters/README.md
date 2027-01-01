@@ -76,11 +76,14 @@ mv index-rescue.html index.html
 Windows（PowerShell）では次を使います。
 
 ```powershell
-cd "⟨vibecoding-0908の絶対パス⟩"
-curl.exe --fail --location -o index-rescue.html https://raw.githubusercontent.com/AI-Eng-Dojo/getting-started-vibecoding/main/starters/a-pomodoro-timer/rescue/index.html
-if ($LASTEXITCODE -eq 0) {
-  Copy-Item index.html "index-broken-$(Get-Date -Format yyyyMMdd-HHmmss).html"
-  if ($?) { Move-Item -Force index-rescue.html index.html }
+# まとめて貼り付けます。フォルダに移動できなければ、何も書き換えずに止まります
+& {
+  Set-Location -LiteralPath "⟨vibecoding-0908の絶対パス⟩" -ErrorAction Stop
+  curl.exe --fail --location -o index-rescue.html https://raw.githubusercontent.com/AI-Eng-Dojo/getting-started-vibecoding/main/starters/a-pomodoro-timer/rescue/index.html
+  if ($LASTEXITCODE -eq 0) {
+    Copy-Item index.html "index-broken-$(Get-Date -Format yyyyMMdd-HHmmss).html" -ErrorAction Stop
+    Move-Item -Force index-rescue.html index.html
+  }
 }
 ```
 
